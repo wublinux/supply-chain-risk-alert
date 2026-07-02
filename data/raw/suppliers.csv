@@ -1,0 +1,13 @@
+supplier_id,name,name_en,category,kraljic_category,is_sole_source,country,region,contact_person,contact_email,contact_phone,certification,contract_end_date,annual_spend,payment_terms,lead_time_days
+SUP001,华信铝业,,raw_material,strategic,false,China,广东,张明,zhangming@huaxin-aluminum.com,13800138001,ISO9001;ISO14001,2026-12-31,15000000,net_45,15
+SUP002,精密模具科技,,component,bottleneck,true,China,江苏,李强,liqiang@precision-mold.com,13900139002,ISO9001,2026-08-15,8000000,net_30,25
+SUP003,PackRight包装,,packaging,non_critical,false,China,浙江,王芳,wangfang@packright.com,13700137003,ISO9001;FSC,2027-06-30,3000000,net_30,7
+SUP004,SteelPro钢材,,raw_material,leverage,false,China,河北,赵刚,zhaogang@steelpro.com,13600136004,ISO9001,2026-12-31,12000000,net_60,20
+SUP005,东方电子,,component,strategic,false,China,深圳,刘伟,liuwei@dongfang-electronics.com,13500135005,ISO9001;IATF16949,2027-03-31,10000000,net_45,18
+SUP006,瑞达化工,,raw_material,leverage,false,China,山东,陈静,chenjing@ruida-chemical.com,13400134006,ISO9001;ISO14001,2026-12-31,6000000,net_30,12
+SUP007,恒通物流,,logistics,non_critical,false,China,上海,周涛,zhoutao@hengtong-logistics.com,13300133007,,2027-12-31,2000000,net_15,3
+SUP008,博创科技,,component,bottleneck,true,China,北京,吴磊,wulei@bochuang-tech.com,13200132008,ISO9001,2026-09-30,7000000,net_30,30
+SUP009,嘉禾食品原料,,raw_material,non_critical,false,China,河南,孙丽,sunli@jiahe-food.com,13100131009,ISO22000;HACCP,2027-06-30,4000000,net_30,10
+SUP010,TechMaterials GmbH,,raw_material,strategic,false,Germany,Bavaria,Hans Mueller,hans@techmaterials.de,+49-89-1234567,ISO9001;ISO14001,2027-03-31,9000000,net_60,35
+SUP011,华南橡塑,,raw_material,leverage,false,China,广东,黄海,huanghai@southchina-rubber.com,13000130011,ISO9001,2026-12-31,5000000,net_30,14
+SUP012,长江紧固件,,component,non_critical,false,China,江苏,马军,majun@changjiang-fastener.com,12900129012,ISO9001,2027-06-30,2000000,net_30,7

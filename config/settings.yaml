@@ -1,0 +1,173 @@
+# Supply Chain Risk Alert System Configuration
+# All thresholds, weights, and rules are configurable here
+
+app:
+  name: "Supply Chain Risk Alert System"
+  version: "1.0.0"
+  environment: "development"
+
+# Risk Scoring Weights (must sum to 1.0)
+risk_weights:
+  delivery: 0.30
+  price: 0.25
+  quality: 0.25
+  sentiment: 0.20
+
+# Delivery Risk Settings
+delivery:
+  # OTIF (On-Time In-Full) thresholds
+  otif_excellent: 95  # >= 95% is excellent
+  otif_good: 90       # >= 90% is good
+  otif_acceptable: 85 # >= 85% is acceptable
+  otif_poor: 80       # < 80% is poor
+
+  # Delay severity multipliers
+  delay_multipliers:
+    slight: 1.0    # 1-3 days
+    moderate: 1.5  # 4-7 days
+    severe: 2.5    # 8-14 days
+    critical: 4.0  # > 14 days
+
+  # Delay days thresholds
+  delay_thresholds:
+    slight: 3
+    moderate: 7
+    severe: 14
+
+  # Trend analysis
+  trend_months: 3  # Compare recent 3 months vs history
+
+  # Seasonal adjustment
+  seasonal_adjustment:
+    q4_factor: 0.9      # More lenient in Q4
+    spring_factor: 0.85  # More lenient around Spring Festival
+
+  # Critical material penalty
+  critical_material_penalty: 1.3  # +30% for bottleneck materials
+
+# Price Risk Settings
+price:
+  # Rolling windows for volatility (days)
+  volatility_windows: [30, 90, 365]
+
+  # Anomaly detection
+  anomaly_std_threshold: 2.0  # > 2σ is anomaly
+  anomaly_contamination: 0.05
+
+  # Price change thresholds
+  price_jump_threshold: 0.10  # 10% single-day change
+
+  # Contract vs market deviation
+  contract_deviation_warn: 0.10   # 10% deviation warning
+  contract_deviation_critical: 0.20  # 20% deviation critical
+
+  # Supplier comparison
+  price_dispersity_warn: 0.15  # 15% price spread among suppliers
+
+  # Forecast
+  forecast_days: 30
+
+# Quality Risk Settings
+quality:
+  # PPM thresholds (parts per million)
+  ppm_excellent: 500
+  ppm_good: 1000
+  ppm_acceptable: 3000
+  ppm_poor: 5000
+
+  # Defect severity weights
+  defect_weights:
+    minor: 1       # Acceptable with concession
+    major: 3       # Return/rework
+    critical: 10   # Line stoppage / customer complaint
+
+  # Certification
+  certification_bonus: 0.9  # 10% risk reduction for certified suppliers
+
+  # 8D report
+  open_8d_penalty: 1.5  # 50% penalty for unclosed 8D reports
+
+# Sentiment Risk Settings
+sentiment:
+  # Risk keywords with scores
+  keywords:
+    bankruptcy: 3.0
+    restructuring: 2.5
+    production_stop: 2.5
+    fire: 2.0
+    environmental_penalty: 2.0
+    labor_dispute: 1.5
+    sanction: 3.0
+    export_control: 2.5
+    lawsuit: 1.5
+    fraud: 3.0
+
+  # Sentiment score mapping
+  sentiment_mapping:
+    positive: -0.5
+    neutral: 0.0
+    negative_min: 1.0
+    negative_max: 3.0
+
+  # Time decay
+  half_life_days: 7  # News impact halves every 7 days
+
+  # Analysis window
+  analysis_window_days: 90
+
+# Risk Level Thresholds
+risk_levels:
+  critical: 75  # >= 75 is critical (red)
+  high: 60      # >= 60 is high (orange)
+  medium: 40    # >= 40 is medium (yellow)
+  low: 0        # < 40 is low (green)
+
+# Alert Rules
+alerts:
+  # Immediate alert conditions
+  immediate:
+    - risk_score_above: 80
+    - otif_below: 70
+    - quality_incident: true
+    - price_jump_above: 0.20
+
+  # Daily digest conditions
+  daily:
+    - risk_score_above: 60
+    - risk_increase_above: 10  # Score increased by 10+
+
+  # Weekly digest conditions
+  weekly:
+    - risk_trend: "worsening"
+    - certification_expiring_days: 30
+
+# Kraljic Matrix Categories
+kraljic:
+  strategic:
+    description: "High profit impact, high supply risk"
+    risk_multiplier: 1.2
+  bottleneck:
+    description: "Low profit impact, high supply risk"
+    risk_multiplier: 1.3
+  leverage:
+    description: "High profit impact, low supply risk"
+    risk_multiplier: 1.0
+  non_critical:
+    description: "Low profit impact, low supply risk"
+    risk_multiplier: 0.9
+
+# Notification Settings
+notifications:
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+  webhook:
+    enabled: false
+    url: ""
+
+# Dashboard Settings
+dashboard:
+  refresh_interval_seconds: 300
+  max_suppliers_display: 50
+  chart_theme: "plotly_white"
